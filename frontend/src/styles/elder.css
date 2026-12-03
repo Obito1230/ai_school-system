@@ -459,3 +459,109 @@ body:has(.elder-app) { background: #f7f3ec; }
   font-size: 22px;
 }
 .el-voice { width: 56px; min-height: 56px; font-size: 25px; }
+
+/* ============================================================
+   适老端登录：暖色校园背景 + 米白大字号登录卡
+   ============================================================ */
+.elder-login-app {
+  max-width: none;
+  margin: 0;
+  background: #efe2ce;
+}
+
+.el-login-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #efe2ce;
+  background-image:
+    linear-gradient(180deg, rgba(255, 247, 234, .22) 0%, rgba(255, 247, 234, .02) 36%, rgba(70, 45, 20, .22) 100%),
+    url("../assets/elder-login-bg.webp");
+  background-position: center, center bottom;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}
+
+.elder-login-app .el-main {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: clamp(18px, 3vh, 32px) 18px 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.el-login-head {
+  text-align: center;
+  margin: 10px 0 14px;
+}
+.elder-login-app .el-login-mark {
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  border: 3px solid rgba(255, 250, 240, .78);
+  background: linear-gradient(145deg, #0e7569, #095a50);
+  box-shadow: 0 12px 28px rgba(70, 45, 15, .25);
+}
+.el-login-title {
+  margin-top: 10px;
+  font-size: clamp(36px, 9vw, 44px);
+  line-height: 1.25;
+  letter-spacing: 2px;
+  color: #2a2118;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+}
+.el-login-sub {
+  margin-top: 2px;
+  font-size: clamp(21px, 5.4vw, 25px);
+  color: #5a4a36;
+}
+
+.elder-login-app .el-login-card {
+  margin-bottom: 16px;
+  background: rgba(255, 252, 246, .92);
+  border: 2px solid rgba(120, 95, 55, .24);
+  box-shadow: 0 18px 50px rgba(65, 45, 18, .2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.elder-login-app .el-input { background: #fff; }
+.elder-login-app .el-bigbtn.ok {
+  background: linear-gradient(135deg, #1f8a43, #146c33);
+  box-shadow: 0 10px 24px rgba(20, 108, 51, .24);
+}
+.el-login-demo {
+  margin-top: 12px;
+  text-align: center;
+  color: #5a564e;
+}
+.el-login-back {
+  margin-top: 2px;
+  text-align: center;
+}
+.el-login-back a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: rgba(255, 251, 244, .88);
+  border: 2px solid rgba(120, 95, 55, .24);
+  color: #3d3325;
+  font-size: 21px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(65, 45, 18, .12);
+}
+
+/* 横屏桌面：保持全幅暖色校园，避免竖版画面两侧出现硬边 */
+@media (min-aspect-ratio: 1/1) {
+  .el-login-bg {
+    background-size: cover, cover;
+    background-position: center, center bottom;
+  }
+}

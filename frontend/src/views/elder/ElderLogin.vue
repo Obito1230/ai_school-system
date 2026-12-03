@@ -1,12 +1,13 @@
 <template>
-  <div class="elder-app">
-    <div class="el-main">
-      <div style="text-align: center; margin: 40px 0 10px">
+  <div class="elder-app elder-login-app">
+    <div class="el-login-bg" aria-hidden="true"></div>
+    <div class="el-main el-login-main">
+      <div class="el-login-head">
         <div class="el-login-mark">互</div>
-        <h1 style="font-size: 40px; margin-top: 10px">校园互助平台</h1>
-        <p class="el-hint" style="font-size: 24px">退休教职工服务端</p>
+        <h1 class="el-login-title">校园互助平台</h1>
+        <p class="el-hint el-login-sub">退休教职工服务端</p>
       </div>
-      <div class="el-card">
+      <div class="el-card el-login-card">
         <p v-if="notice" class="el-hint" style="color: var(--c-danger); font-weight: 700; margin-bottom: 12px">{{ notice }}</p>
         <label class="el-label" for="el-user">账号</label>
         <input id="el-user" v-model.trim="username" class="el-input" autocomplete="username" />
@@ -15,9 +16,9 @@
         <button class="el-bigbtn ok" type="button" :disabled="loading" @click="submit">
           {{ loading ? '登录中…' : '登 录' }}
         </button>
-        <p class="el-hint" style="text-align: center; margin-top: 12px">演示账号：elder01 / 123456</p>
+        <p class="el-hint el-login-demo">演示账号：elder01 / 123456</p>
       </div>
-      <p class="el-hint" style="text-align: center; margin-top: 10px">
+      <p class="el-hint el-login-back">
         <router-link to="/">← 返回三端入口</router-link>
       </p>
     </div>

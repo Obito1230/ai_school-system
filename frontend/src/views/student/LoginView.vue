@@ -1,5 +1,6 @@
 <template>
-  <div class="stu-app">
+  <div class="stu-app stu-login-app">
+    <div class="stu-login-bg" aria-hidden="true"></div>
     <div class="stu-shell stu-login">
       <div class="stu-logo">
         <div class="em">互</div>
@@ -9,17 +10,15 @@
       <form class="card" @submit.prevent="submit">
         <p v-if="notice" class="small" style="color: #ffb4b4; margin-bottom: 10px">{{ notice }}</p>
         <div class="field">
-          <input v-model.trim="username" class="input" placeholder="学号 / 用户名" autocomplete="username" />
+          <input v-model.trim="username" class="input" placeholder="学号 / 用户名" aria-label="学号或用户名" autocomplete="username" />
         </div>
         <div class="field">
-          <input v-model="password" class="input" type="password" placeholder="密码" autocomplete="current-password" />
+          <input v-model="password" class="input" type="password" placeholder="密码" aria-label="密码" autocomplete="current-password" />
         </div>
         <button class="btn block" type="submit" :disabled="loading">{{ loading ? '登录中…' : '登 录' }}</button>
-        <p class="small muted" style="margin-top: 12px; text-align: center">
-          Demo 账号：stu01 / stu02 · 密码 123456
-        </p>
+        <p class="small muted stu-login-demo">Demo 账号：stu01 / stu02 · 密码 123456</p>
       </form>
-      <p class="small muted" style="text-align: center; margin-top: 14px">
+      <p class="small muted stu-login-links">
         <router-link to="/">← 三端入口</router-link>
         <span style="margin: 0 8px">·</span>
         <router-link to="/elder/login">适老端</router-link>
