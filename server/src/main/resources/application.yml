@@ -1,0 +1,25 @@
+server:
+  port: ${SERVER_PORT:8000}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: campus-mutual-aid
+  mvc:
+    throw-exception-if-no-handler-found: false
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: INFO
+    com.jnu.campus.mutual: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
