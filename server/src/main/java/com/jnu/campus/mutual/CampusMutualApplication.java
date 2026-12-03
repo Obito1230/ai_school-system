@@ -12,6 +12,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * 保证 API Key 等敏感配置与代码、仓库分离。</p>
  */
 @SpringBootApplication
+// 启用定时任务：超时工单收口、信用分恢复等
 @EnableScheduling
 public class CampusMutualApplication {
 
