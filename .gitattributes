@@ -1,0 +1,8 @@
+* text=auto
+
+# 语言统计：Vite 入口 HTML 只是挂载点，不计入语言占比
+frontend/index.html linguist-detectable=false
+
+# 文档不计入代码语言统计
+docs/** linguist-documentation
+*.md linguist-documentation
