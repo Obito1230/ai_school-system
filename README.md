@@ -7,6 +7,8 @@
 > 前端由三个单文件 HTML 迁移为 **Vue 3 + Vite** 单应用三入口。
 > 原系统功能、页面入口（`/app/`、`/elder/`、`/admin/`）与 API 契约保持不变；
 > 旧数据库 `data/app.db`、旧账号密码与 JWT 均可继续使用（PBKDF2 / HS256 格式兼容）。
+>
+> 仓库只保留当前 Java + Vue 源码、构建脚本与本 README；旧 Python/HTML 版本、docs、截图与测试产物未上传。
 
 ---
 
