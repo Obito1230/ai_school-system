@@ -694,17 +694,17 @@ body:has(.stu-tabbar) .toast-stack { bottom: 148px; }
 .stu-login-app .stu-login .card {
   margin: 0 20px;
   padding: 16px;
-  background: linear-gradient(180deg, rgba(8, 31, 41, .58), rgba(8, 31, 41, .48));
-  border: 1px solid rgba(196, 231, 238, .24);
-  box-shadow: 0 24px 60px rgba(3, 18, 28, .32);
+  background: linear-gradient(180deg, rgba(8, 31, 41, .52), rgba(8, 31, 41, .42));
+  border: 1px solid rgba(196, 231, 238, .28);
+  box-shadow: 0 24px 60px rgba(3, 18, 28, .28);
   backdrop-filter: blur(16px) saturate(1.15);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
 }
 .stu-login-app .field { margin-bottom: 10px; }
 .stu-login-app .input {
   padding: 10px 12px;
-  background: rgba(255, 255, 255, .1);
-  border-color: rgba(210, 238, 243, .26);
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(210, 238, 243, .28);
   color: #f2fbfc;
 }
 .stu-login-app .input:focus {
