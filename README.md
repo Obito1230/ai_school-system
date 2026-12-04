@@ -8,7 +8,8 @@
 > 原系统功能、页面入口（`/app/`、`/elder/`、`/admin/`）与 API 契约保持不变；
 > 旧数据库 `data/app.db`、旧账号密码与 JWT 均可继续使用（PBKDF2 / HS256 格式兼容）。
 >
-> 仓库只保留当前 Java + Vue 源码、构建脚本与本 README；旧 Python/HTML 版本、docs、截图与测试产物未上传。
+> 仓库只保留当前 Java + Vue 源码、构建脚本与本 README；旧 Python/HTML 版本未上传。
+> 对外分发的「完整可运行包」额外包含已构建 jar、`docs/`、验证截图和架构/计划说明，解压后可直接启动。
 
 ---
 
@@ -22,10 +23,16 @@
 | Maven | 3.6+ | 默认使用本机 Maven 仓库；国内网络可自行配置阿里云镜像 |
 | Node.js | 18+（已在 22 验证） | 仅构建前端需要 |
 
+### 仅运行（使用已打包 jar，无需 Maven / Node）
+
+环境只要求 **Java 8+**。解压后双击项目根目录的 `start.bat`，等待日志出现
+`Started CampusMutualApplication`，再打开 `http://127.0.0.1:8000/`。
+首次启动会在项目根 `data/` 下自动创建 SQLite 数据库并写入演示数据，无需手动初始化。
+
 ### 一键构建
 
 ```powershell
-cd D:\project_create\ai_school-system\frontend
+cd frontend
 npm install
 npm run build          # 产物输出到 server/src/main/resources/static
 
@@ -54,7 +61,8 @@ java -jar target\campus-mutual-aid.jar
 > 前端重新构建后，如浏览器仍显示旧页面，按 `Ctrl + F5` 强刷。
 > 入口 HTML 已配置 `Cache-Control: no-store`，正常情况下不会再复用旧路由代码。
 
-> 如果 `JAVA_HOME` 未指向 JDK，先设置，例如：`$env:JAVA_HOME="D:\"`（本机 JDK8 位于 D 盘根目录）。
+> 如果 `JAVA_HOME` 未指向 JDK，先指向已安装的 JDK 8+ 目录（不是 JRE），例如：
+> `$env:JAVA_HOME="C:\Program Files\Java\jdk1.8.0_181"`。
 
 ### 开发模式（前后端分离）
 
@@ -115,8 +123,8 @@ mvn test
 浏览器端到端脚本、验证截图与接口/架构文档属于本地验证资料，未纳入仓库，避免把测试产物和校园数据一起传上去。
 `docs/` 下仍保留完整版文档，只在本地使用。
 
-> 本机默认 `JAVA_HOME=D:\java_8` 可能只是 JRE；构建前先 `$env:JAVA_HOME="D:\"; $env:Path="D:\bin;"+$env:Path`
-> （JDK 8 在 `D:\bin`）。jar 正在运行时打包会被文件锁挡住，先停掉 java 进程再 package。
+> 构建前确认 `JAVA_HOME` 指向 JDK 而非 JRE，并把 `%JAVA_HOME%\bin` 加入 `PATH`。
+> jar 正在运行时打包会被文件锁挡住，先停掉 java 进程再 package。
 
 ---
 
@@ -196,14 +204,17 @@ ai_school-system/
 
 ---
 
-## 7. 仓库说明
+## 7. 仓库与分发包说明
 
-仓库只保留可运行源码、构建脚本和本 README。以下内容仅在本地保留，不随仓库上传：
+GitHub 仓库只保留可运行源码、构建脚本和本 README，不包含 `docs/`、验证截图、旧版归档和运行时数据。
 
+对外分发的**完整可运行包**在仓库内容之外还包含：
+
+- `server/target/campus-mutual-aid.jar`：已构建后端，含最新前端静态资源；
 - `docs/`：接口文档、三端差异、评测口径、验证截图；
 - `架构说明.md`、`开发项目计划.md`、`无法自动完成的事项说明.md`；
-- `legacy/`：重构前 Python 版本归档；
-- `.e2e/`：本地浏览器验证脚本；
-- `data/*.db`、`.env`、`logs/`、构建产物与依赖缓存。
+- `使用说明.md`：解压后的启动步骤、账号与常见问题。
 
-这样克隆下来只需按第 1 节构建、按第 2 节配置 Key，就能跑起当前 Java + Vue 版本。
+以下内容不进入分发包：`legacy/`、`.e2e/`、`data/*.db`、`.env`、`logs/`、`node_modules/`、
+`.m2repo/`、`演示视频/` 以及构建中间产物。首次启动会自动建库并写入演示数据，
+真实 AI Key 请按 `.env.example` 在本地配置。
